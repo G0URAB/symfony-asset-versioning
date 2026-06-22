@@ -1,0 +1,17 @@
+services:
+  php:
+    image: symfony-asset-versioning-php
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:80"
+    # Bind-mount project directory for development so files are created on the host.
+    # You can change `./src` to `.` if you want the repo root to be the webroot.
+    volumes:
+      - ./src/:/var/www/html:cached
+    restart: unless-stopped
+
+volumes:
+  app-data:
+    driver: local
